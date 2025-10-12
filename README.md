@@ -22,7 +22,7 @@ SearchTheInfo aims to organize and deliver knowledge in a simple, visual, and me
 ---
 
 ### 📩 Contact
-For early collaboration or suggestions, reach out at **contact@searchtheinfo.com**
+For early collaboration or suggestions, reach out at **searchtheinfo.vercel.app**
 
 ---
 

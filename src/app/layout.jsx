@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
                   <FaXTwitter />
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/searchtheinfo"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-emerald-400"

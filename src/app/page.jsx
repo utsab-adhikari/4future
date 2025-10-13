@@ -1,189 +1,182 @@
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-gray-800">
-      
-      {/* Enhanced Navbar */}
-      <nav className="w-full flex justify-between items-center py-6 max-w-7xl mx-auto">
-        <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          SearchTheInfo
-        </h1>
-        <div className="flex space-x-4 sm:space-x-6 text-sm sm:text-base">
-          <a href="#features" className="hover:text-blue-600 transition-colors duration-300 font-medium">Features</a>
-          <a href="#about" className="hover:text-blue-600 transition-colors duration-300 font-medium">About</a>
-          <a href="#contact" className="hover:text-blue-600 transition-colors duration-300 font-medium">Contact</a>
-        </div>
-      </nav>
+"use client";
+import Header from "@/components/Header";
+import Link from "next/link";
+import React, { useState } from "react";
+import { FaGithub, FaLinkedin, FaXTwitter, FaFacebook } from "react-icons/fa6";
 
-      {/* Enhanced Hero Section */}
-      <section className="flex flex-col-reverse md:flex-row items-center justify-between max-w-7xl w-full my-12 md:my-20 gap-8 md:gap-12">
-        <div className="md:w-1/2 space-y-6 text-center md:text-left">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
-            Discover Knowledge
-            <span className="block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Instantly
-            </span>
-          </h2>
-          <p className="text-gray-600 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl">
-            SearchTheInfo helps you explore information from history, technology, society, and more in a simple, fast, and organized way.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-            <button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl font-semibold">
-              Get Started Free
-            </button>
-            <button className="border-2 border-gray-300 text-gray-700 px-6 py-3 sm:px-8 sm:py-4 rounded-xl hover:border-blue-500 hover:text-blue-600 transition-all duration-300 font-semibold">
-              Watch Demo
-            </button>
-          </div>
-        </div>
-        <div className="md:w-1/2 flex justify-center">
-          <div className="relative">
-            <div className="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 flex items-center justify-center">
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6 m-4 text-white text-center">
-                <span className="text-4xl">🔍</span>
-                <p className="mt-4 font-semibold">Smart Search</p>
-              </div>
-            </div>
-            {/* Floating elements */}
-            <div className="absolute -top-4 -left-4 w-20 h-20 bg-yellow-400 rounded-full opacity-80 animate-pulse"></div>
-            <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-green-400 rounded-full opacity-80 animate-bounce"></div>
-          </div>
+export default function Home() {
+  const [email, setEmail] = useState("");
+
+  const recentArticles = [
+    {
+      id: 1,
+      title: "How Ancient Cities Solved Water Problems",
+      excerpt:
+        "Engineering feats of early civilizations and modern lessons for sustainable cities.",
+      tag: "History · Engineering",
+      date: "Sep 28, 2025",
+      readTime: "12 min",
+    },
+    {
+      id: 2,
+      title: "The Rhythm of Innovation: Telegraph to Internet",
+      excerpt:
+        "Tracing technological patterns and social change from 19th century to modern web.",
+      tag: "Technology · Society",
+      date: "Sep 18, 2025",
+      readTime: "8 min",
+    },
+    {
+      id: 3,
+      title: "Engineering Lessons from Roman Aqueducts",
+      excerpt:
+        "What modern civil engineers can learn from ancient water transport solutions.",
+      tag: "Civilization · Engineering",
+      date: "Aug 30, 2025",
+      readTime: "15 min",
+    },
+  ];
+
+  const researchDomains = [
+    {
+      title: "Civilization & History",
+      description: "Ancient societies, cultural evolution, historical patterns",
+    },
+    {
+      title: "Engineering & Innovation",
+      description:
+        "Engineering feats and technological innovations across centuries",
+    },
+    {
+      title: "Technology & Society",
+      description: "How technology transforms societies and drives progress",
+    },
+    {
+      title: "Social Dynamics",
+      description: "Social structures, cultural trends, behavioral patterns",
+    },
+    {
+      title: "Modern Civilization",
+      description: "Contemporary challenges, global trends, future pathways",
+    },
+    {
+      title: "Interdisciplinary Research",
+      description: "Connecting historical patterns with modern developments",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#0f1117] text-gray-100">
+      
+      <Header />
+
+      {/* Hero */}
+      <section className="text-center py-16 px-4 sm:px-6 max-w-2xl mx-auto">
+        <h1 className="text-4xl sm:text-5xl font-light mb-4">
+          SearchThe<span className="text-emerald-400 font-medium">Info</span>
+        </h1>
+        <p className="text-gray-400 mb-8 text-sm sm:text-base">
+          Academic research transformed into accessible knowledge across
+          History, Engineering, Technology, and Society.
+        </p>
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <button className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-md text-sm shadow transition">
+            Explore Research
+          </button>
+          <button className="border border-gray-700 bg-[#1a1c23] text-sm px-6 py-3 rounded-md hover:border-emerald-500 transition">
+            Join Waitlist
+          </button>
         </div>
       </section>
 
-      {/* Enhanced Features Section */}
-      <section id="features" className="max-w-7xl w-full my-16 md:my-24">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Explore Diverse Knowledge
+      {/* Articles */}
+      <section
+        id="articles"
+        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20"
+      >
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4 sm:gap-0">
+          <h2 className="text-2xl sm:text-3xl font-light text-white">
+            Recent Research
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Access comprehensive information across multiple domains with our intelligent search platform
-          </p>
+          <a href="/articles" className="text-emerald-400 font-medium text-sm">
+            View all →
+          </a>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {[
-            {
-              icon: "📜",
-              title: "Historical Archives",
-              description: "Access historical events, civilizations, and key figures with detailed timelines and context.",
-              color: "from-orange-400 to-red-500"
-            },
-            {
-              icon: "💻",
-              title: "Technology Hub",
-              description: "Stay updated with the latest tech trends, engineering breakthroughs, and innovations.",
-              color: "from-blue-400 to-cyan-500"
-            },
-            {
-              icon: "🌍",
-              title: "Society & Culture",
-              description: "Understand social patterns, cultural developments, and modern societal trends.",
-              color: "from-green-400 to-emerald-500"
-            }
-          ].map((feature, index) => (
-            <div 
-              key={index}
-              className="group bg-white/80 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-white/50"
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {recentArticles.map((article) => (
+            <div
+              key={article.id}
+              className="bg-[#1a1c23] border border-gray-800 rounded-lg p-5 sm:p-6 hover:border-emerald-500 transition"
             >
-              <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${feature.color} flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                {feature.icon}
+              <div className="flex justify-between text-xs mb-2 sm:mb-3">
+                <span className="text-emerald-400 font-medium">
+                  {article.tag}
+                </span>
+                <span className="text-gray-500">{article.date}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
-                {feature.title}
+              <h3 className="text-lg font-medium mb-2 text-white">
+                {article.title}
               </h3>
-              <p className="text-gray-600 leading-relaxed">
-                {feature.description}
-              </p>
+              <p className="text-gray-400 text-sm mb-4">{article.excerpt}</p>
+              <div className="flex justify-between items-center text-xs text-gray-500">
+                <span>{article.readTime}</span>
+                <a
+                  href={`/articles/${article.id}`}
+                  className="text-emerald-400 hover:text-emerald-300 font-medium"
+                >
+                  Read →
+                </a>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Enhanced About Section */}
-      <section id="about" className="max-w-4xl w-full my-16 md:my-24">
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 sm:p-12 shadow-xl border border-white/50">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-8">
-            About SearchTheInfo
+      {/* Research Domains */}
+      <section
+        id="domains"
+        className="border-y border-gray-800 bg-[#14161d] py-16 sm:py-20"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-2xl sm:text-3xl font-light text-white mb-2">
+            Research Domains
           </h2>
-          <div className="space-y-6 text-gray-700 text-lg leading-relaxed">
-            <p>
-              <strong className="text-blue-600">SearchTheInfo</strong> is your ultimate platform for exploring knowledge in a structured, intuitive way. Whether you're a student, researcher, or lifelong learner, our platform helps you discover information quickly and effectively.
-            </p>
-            <p>
-              Our mission is to make knowledge accessible to everyone, breaking down complex information into easily understandable insights across various domains including history, technology, and social sciences.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 text-center">
-            {[
-              { number: "10K+", label: "Articles" },
-              { number: "50+", label: "Categories" },
-              { number: "24/7", label: "Available" },
-              { number: "99.9%", label: "Uptime" }
-            ].map((stat, index) => (
-              <div key={index} className="p-4">
-                <div className="text-xl sm:text-2xl font-bold text-blue-600">{stat.number}</div>
-                <div className="text-sm text-gray-600 mt-1">{stat.label}</div>
+          <p className="text-gray-400 mb-10 text-sm sm:text-base">
+            Interdisciplinary areas of academic exploration
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {researchDomains.map((domain, i) => (
+              <div
+                key={i}
+                className="bg-[#1a1c23] border border-gray-800 rounded-lg p-5 sm:p-6 hover:border-emerald-500 transition"
+              >
+                <h3 className="text-lg font-medium mb-2 text-white">
+                  {domain.title}
+                </h3>
+                <p className="text-gray-400 text-sm">{domain.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Enhanced Contact Section */}
-      <section id="contact" className="max-w-2xl w-full my-16 md:my-24">
-        <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl p-8 sm:p-12 shadow-2xl text-white">
-          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-2">
-            Get in Touch
+      {/* Join Research Community */}
+      <section className="py-20 px-4 sm:px-6 text-center bg-[#0f1117]">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-medium text-white mb-3">
+            Join Our Research Community
           </h2>
-          <p className="text-blue-100 text-center mb-8">
-            Have questions or suggestions? We'd love to hear from you!
+          <p className="text-gray-400 mb-6 text-sm sm:text-base">
+            Get early access to exclusive research insights, discussions, and
+            collaboration opportunities.
           </p>
-          <form className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <input
-                type="text"
-                placeholder="Your Name"
-                className="w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300"
-              />
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300"
-              />
-            </div>
-            <textarea
-              placeholder="Your Message"
-              rows="5"
-              className="w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300 resize-none"
-            ></textarea>
-            <button
-              type="submit"
-              className="w-full bg-white text-blue-600 px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl font-bold text-lg"
-            >
-              Send Message
-            </button>
-          </form>
+          <button className="bg-emerald-500 hover:bg-emerald-600 text-white text-sm sm:text-base px-6 py-3 rounded-md shadow transition">
+            Join Now
+          </button>
         </div>
       </section>
-
-      {/* Enhanced Footer */}
-      <footer className="w-full bg-white/80 backdrop-blur-sm border-t border-white/50 py-8 text-center text-gray-600 mt-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-            <div className="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              SearchTheInfo
-            </div>
-            <div className="flex space-x-6 text-sm">
-              <a href="#" className="hover:text-blue-600 transition-colors">Privacy</a>
-              <a href="#" className="hover:text-blue-600 transition-colors">Terms</a>
-              <a href="#" className="hover:text-blue-600 transition-colors">Support</a>
-            </div>
-          </div>
-          <div className="mt-6 text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} SearchTheInfo. All rights reserved. Made with ❤️ for knowledge seekers.
-          </div>
-        </div>
-      </footer>
-    </main>
+    </div>
   );
 }
